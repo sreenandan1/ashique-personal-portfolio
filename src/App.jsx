@@ -326,7 +326,7 @@ function HeroVisual() {
       >
         <div className="portrait-hologram-shimmer" />
         <img
-          src="/assets/hero-new.jpg"
+          src="./assets/hero-new.jpg"
           alt="Ashique P K - Co-Founder & Managing Director"
           className="portrait-photo"
         />
