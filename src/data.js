@@ -25,15 +25,16 @@ export const stats = [
 ]
 
 export const logos = [
-  { name: "Ozfero Digital Solutions", src: "/assets/logo-ozfero.png" },
-  { name: "WE4V Events", src: "/assets/logo-weav.jpg" },
-  { name: "Wavenpixel", src: "/assets/logo-wave.jpg" },
-  { name: "Kick Form", src: "/assets/logo-kick.jpg" },
+  { name: "Ozfero Digital Solutions", src: "/assets/logo-ozfero.png", url: "https://ozfero.com/" },
+  { name: "WE4V Events", src: "/assets/logo-weav.jpg", url: "https://we4vevents.com/" },
+  { name: "Wavenpixel", src: "/assets/logo-wave.jpg", url: "https://wavenpixel.com/" },
+  { name: "Kick Form", src: "/assets/logo-kick.jpg", url: "https://kickformuae.com/" },
 ]
 
 
 export const ozfero = {
   name: "Ozfero Digital Solutions",
+  url: "https://ozfero.com/",
   place: "Dubai, UAE",
   role: "Co-Founder & Managing Director",
   badge: "Primary Venture • Own Business",
@@ -61,6 +62,7 @@ export const associations = [
   {
     num: "01",
     name: "WE4V Events",
+    url: "https://we4vevents.com/",
     place: "Dubai, UAE",
     role: "Professional Associate | Management Coordination",
     badge: "Professional Associate • Events",
@@ -75,6 +77,7 @@ export const associations = [
   {
     num: "02",
     name: "Wavenpixel",
+    url: "https://wavenpixel.com/",
     place: "Dubai, UAE",
     role: "Professional Associate | Management Coordination",
     badge: "Professional Associate • Experiences",
@@ -89,6 +92,7 @@ export const associations = [
   {
     num: "03",
     name: "Kickform Sports Academy",
+    url: "https://kickformuae.com/",
     place: "Dubai, UAE",
     role: "Professional Associate | Football Coach",
     badge: "Professional Associate • Sports",

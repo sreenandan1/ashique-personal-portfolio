@@ -811,6 +811,8 @@ section {
     box-shadow: 0 4px 18px rgba(0, 0, 0, 0.35), 0 0 10px rgba(21, 163, 72, 0.1);
     border: 1px solid rgba(255, 255, 255, 0.9);
     transition: transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.3s ease;
+    text-decoration: none;
+    cursor: pointer;
 }
 
 .mlogo:hover {
@@ -1059,6 +1061,14 @@ section {
     box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
     margin-bottom: 22px;
     overflow: hidden;
+    text-decoration: none;
+    cursor: pointer;
+    transition: transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.3s ease;
+}
+
+.logo.feature-logo:hover {
+    transform: translateY(-3px) scale(1.01);
+    box-shadow: 0 14px 36px rgba(0, 0, 0, 0.45), 0 0 20px rgba(21, 163, 72, 0.25);
 }
 
 .logo.feature-logo img {
@@ -1102,6 +1112,14 @@ section {
     padding: 16px 24px;
     margin-bottom: 20px;
     overflow: hidden;
+    text-decoration: none;
+    cursor: pointer;
+    transition: transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.3s ease;
+}
+
+.logo:hover {
+    transform: translateY(-3px) scale(1.02);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45), 0 0 16px rgba(21, 163, 72, 0.2);
 }
 
 .logo.small {

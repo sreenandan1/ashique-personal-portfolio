@@ -450,9 +450,17 @@ function Marquee() {
     <div className="marquee" aria-label="Ventures">
       <div className="track">
         {row.map((l, i) => (
-          <div className="mlogo" key={i}>
+          <a
+            href={l.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="mlogo"
+            key={i}
+            title={`Visit ${l.name} (${l.url})`}
+            aria-label={`Visit ${l.name} website`}
+          >
             <img src={l.src} alt={i < logos.length ? l.name : ''} />
-          </div>
+          </a>
         ))}
       </div>
     </div>
@@ -514,9 +522,16 @@ function Companies() {
           <Reveal>
             <Tilt className="feature primary-feature">
               <div>
-                <div className="logo feature-logo">
+                <a
+                  href={ozfero.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="logo feature-logo"
+                  title={`Visit ${ozfero.name} (${ozfero.url})`}
+                  aria-label={`Visit ${ozfero.name} website`}
+                >
                   <img src={ozfero.logo} alt="Ozfero Digital Solutions logo" />
-                </div>
+                </a>
                 <div className="meta-badge-row">
                   <span className="badge-highlight">Flagship Technology Venture</span>
                   <p className="place">{ozfero.place}</p>
@@ -580,9 +595,16 @@ function Companies() {
                     <span className="partner-badge">{a.badge}</span>
                   </div>
 
-                  <div className="logo small">
+                  <a
+                    href={a.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="logo small"
+                    title={`Visit ${a.name} (${a.url})`}
+                    aria-label={`Visit ${a.name} website`}
+                  >
                     <img src={a.logo} alt={a.name + ' logo'} />
-                  </div>
+                  </a>
 
                   <p className="place">{a.place}</p>
                   <h3>{a.name}</h3>
