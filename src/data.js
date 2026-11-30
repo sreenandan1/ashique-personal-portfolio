@@ -25,10 +25,10 @@ export const stats = [
 ]
 
 export const logos = [
-  { name: "Ozfero Digital Solutions", src: "/assets/logo-ozfero.png", url: "https://ozfero.com/" },
-  { name: "WE4V Events", src: "/assets/logo-weav.jpg", url: "https://we4vevents.com/" },
-  { name: "Wavenpixel", src: "/assets/logo-wave.jpg", url: "https://wavenpixel.com/" },
-  { name: "Kick Form", src: "/assets/logo-kick.jpg", url: "https://kickformuae.com/" },
+  { name: "Ozfero Digital Solutions", src: "./assets/logo-ozfero.png", url: "https://ozfero.com/" },
+  { name: "WE4V Events", src: "./assets/logo-weav.jpg", url: "https://we4vevents.com/" },
+  { name: "Wavenpixel", src: "./assets/logo-wave.jpg", url: "https://wavenpixel.com/" },
+  { name: "Kick Form", src: "./assets/logo-kick.jpg", url: "https://kickformuae.com/" },
 ]
 
 
@@ -44,7 +44,7 @@ export const ozfero = {
     { name: "Abdul Rasheed & Team", role: "Co-Founder", icon: "🤝" }
   ],
   officialNote: "Ozfero Digital Solutions is our own business venture, with ownership and leadership as defined by the company’s official records.",
-  logo: "/assets/logo-ozfero.png",
+  logo: "./assets/logo-ozfero.png",
   services: [
     "Custom Software & Web Development",
     "Mobile Application Development",
@@ -66,7 +66,7 @@ export const associations = [
     place: "Dubai, UAE",
     role: "Professional Associate | Management Coordination",
     badge: "Professional Associate • Events",
-    logo: "/assets/logo-weav.jpg",
+    logo: "./assets/logo-weav.jpg",
     text: "Associated with WE4V Events, contributing to management coordination, event operations and business activities.",
     services: [
       "Management Coordination",
@@ -81,7 +81,7 @@ export const associations = [
     place: "Dubai, UAE",
     role: "Professional Associate | Management Coordination",
     badge: "Professional Associate • Experiences",
-    logo: "/assets/logo-wave.jpg",
+    logo: "./assets/logo-wave.jpg",
     text: "Associated with Wavenpixel, a premium-focused events company specialising in events and experiences in Dubai.",
     services: [
       "Premium Event Experiences",
@@ -96,7 +96,7 @@ export const associations = [
     place: "Dubai, UAE",
     role: "Professional Associate | Football Coach",
     badge: "Professional Associate • Sports",
-    logo: "/assets/logo-kick.jpg",
+    logo: "./assets/logo-kick.jpg",
     text: "Associated with Kickform Sports Academy, contributing to football coaching, player development and sports activities.",
     services: [
       "Football Coaching",
@@ -109,34 +109,34 @@ export const associations = [
 export const companies = associations;
 
 export const products = [
-  { name: "Ozfero Offers", icon: "/assets/icon-offers.jpg", text: "A digital deals and offers discovery platform developed by Ozfero Digital Solutions in the UAE. It connects businesses with customers through a centralised platform where users can discover exclusive deals, discounts, promotions, and hidden offers from local businesses.", shots: [["/assets/o1.jpg", "Offers home screen"], ["/assets/o2.jpg", "Reels with a restaurant offer"], ["/assets/o3.jpg", "Points and giveaways"], ["/assets/o4.jpg", "Redeem with your QR"]] },
-  { name: "Attendance & Payroll Application", icon: "/assets/icon-att.jpg", text: "A smart workforce management solution by Ozfero Digital Solutions, designed to simplify employee attendance, workforce monitoring, and payroll management for businesses.", shots: [["/assets/a1.jpg", "Company settings"], ["/assets/a2.jpg", "Staff dashboard"], ["/assets/a3.jpg", "Add new staff"], ["/assets/a4.jpg", "Attendance calendar"]] },
+  { name: "Ozfero Offers", icon: "./assets/icon-offers.jpg", text: "A digital deals and offers discovery platform developed by Ozfero Digital Solutions in the UAE. It connects businesses with customers through a centralised platform where users can discover exclusive deals, discounts, promotions, and hidden offers from local businesses.", shots: [["./assets/o1.jpg", "Offers home screen"], ["./assets/o2.jpg", "Reels with a restaurant offer"], ["./assets/o3.jpg", "Points and giveaways"], ["./assets/o4.jpg", "Redeem with your QR"]] },
+  { name: "Attendance & Payroll Application", icon: "./assets/icon-att.jpg", text: "A smart workforce management solution by Ozfero Digital Solutions, designed to simplify employee attendance, workforce monitoring, and payroll management for businesses.", shots: [["./assets/a1.jpg", "Company settings"], ["./assets/a2.jpg", "Staff dashboard"], ["./assets/a3.jpg", "Add new staff"], ["./assets/a4.jpg", "Attendance calendar"]] },
 ]
 
 export const moments = [
   {
-    src: "/assets/moment-team.jpg",
+    src: "./assets/moment-team.jpg",
     tag: "Team Ozfero",
     title: "Dubai Run on Sheikh Zayed Road",
     subtitle: "Leading the Ozfero Digital Solutions team across Dubai's iconic skyline",
     alt: "Ashique P K and the Ozfero team in branded sports jerseys on Sheikh Zayed Road Dubai"
   },
   {
-    src: "/assets/pod.jpg",
+    src: "./assets/pod.jpg",
     tag: "Studio & Voice",
     title: "Podcast & Entrepreneurship Dialogue",
     subtitle: "Conversations on technology innovation, leadership, and global business growth",
     alt: "Ashique P K at a studio podcast interview"
   },
   {
-    src: "/assets/fair1.jpg",
+    src: "./assets/fair1.jpg",
     tag: "Global Expos",
     title: "International Tech Exhibition",
     subtitle: "Engaging with global partners, clients, and industry pioneers at trade fairs",
     alt: "Ashique P K in business discussions at an international exhibition booth"
   },
   {
-    src: "/assets/moment-run.jpg",
+    src: "./assets/moment-run.jpg",
     tag: "Community",
     title: "Dubai Fitness Challenge",
     subtitle: "Representing Ozfero Digital Solutions with pride at Dubai's flagship fitness event",

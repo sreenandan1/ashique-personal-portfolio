@@ -471,7 +471,7 @@ function About() {
   return (
     <section className="about" id="about">
       <div className="wrap aboutgrid">
-        <Reveal><ParallaxImg src="/assets/about.jpg" alt="Ashique P K standing outdoors among tropical plants" className="tall" /></Reveal>
+        <Reveal><ParallaxImg src="./assets/about.jpg" alt="Ashique P K standing outdoors among tropical plants" className="tall" /></Reveal>
         <div>
           <Reveal as="h2">About</Reveal>
           <ScrollText text={aboutText} />
