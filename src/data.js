@@ -29,6 +29,7 @@ export const logos = [
   { name: "WE4V Events", src: "./assets/logo-weav.jpg", url: "https://we4vevents.com/" },
   { name: "Wavenpixel", src: "./assets/logo-wave.jpg", url: "https://wavenpixel.com/" },
   { name: "Kick Form", src: "./assets/logo-kick.jpg", url: "https://kickformuae.com/" },
+  
 ]
 
 
