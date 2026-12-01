@@ -16,7 +16,9 @@ function Reveal({ children, delay = 0, y = 36, className = '', as = 'div' }) {
       if (!shown) setShown(true)
       return
     }
+    let rafCheck = 0
     const check = () => {
+      rafCheck = 0
       const el = ref.current
       if (!el) return
       const r = el.getBoundingClientRect()
@@ -24,12 +26,16 @@ function Reveal({ children, delay = 0, y = 36, className = '', as = 'div' }) {
         setShown(true)
       }
     }
+    const scheduleCheck = () => {
+      if (!rafCheck) rafCheck = requestAnimationFrame(check)
+    }
     check()
-    window.addEventListener('scroll', check, { passive: true })
-    window.addEventListener('resize', check, { passive: true })
+    window.addEventListener('scroll', scheduleCheck, { passive: true })
+    window.addEventListener('resize', scheduleCheck, { passive: true })
     return () => {
-      window.removeEventListener('scroll', check)
-      window.removeEventListener('resize', check)
+      if (rafCheck) cancelAnimationFrame(rafCheck)
+      window.removeEventListener('scroll', scheduleCheck)
+      window.removeEventListener('resize', scheduleCheck)
     }
   }, [shown, inView, reduce])
 
@@ -70,8 +76,12 @@ function ParticleField() {
   useEffect(() => {
     const c = ref.current, ctx = c.getContext('2d')
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    const dpr = Math.min(window.devicePixelRatio || 1, 2)
+    const coarse = window.matchMedia('(pointer: coarse)').matches
+    const dpr = Math.min(window.devicePixelRatio || 1, 1.5)
     const mouse = { x: -999, y: -999 }
+    const LINK_DIST_SQ = 125 * 125
+    const REPEL_DIST_SQ = 150 * 150
+    const MOUSE_DIST_SQ = 170 * 170
     let w = 0, h = 0, raf = 0, pts = []
 
     const init = () => {
@@ -82,7 +92,8 @@ function ParticleField() {
       c.style.width = w + 'px'
       c.style.height = h + 'px'
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
-      const n = Math.min(140, Math.floor((w * h) / 11000))
+      const cap = w < 768 ? 28 : 55
+      const n = Math.min(cap, Math.max(18, Math.floor((w * h) / 24000)))
       pts = Array.from({ length: n }, () => ({
         x: Math.random() * w,
         y: Math.random() * h,
@@ -92,7 +103,11 @@ function ParticleField() {
     }
 
     const draw = () => {
+      if (document.hidden && !reduce) return
       ctx.clearRect(0, 0, w, h)
+      ctx.fillStyle = 'rgba(21, 163, 72, 0.85)'
+      ctx.lineWidth = 1
+
       for (let i = 0; i < pts.length; i++) {
         const p = pts[i]
         if (!reduce) {
@@ -100,22 +115,27 @@ function ParticleField() {
           p.y += p.vy
           if (p.x < 0 || p.x > w) p.vx *= -1
           if (p.y < 0 || p.y > h) p.vy *= -1
-          const dx = p.x - mouse.x, dy = p.y - mouse.y, d = Math.hypot(dx, dy) || 1
-          if (d < 150) {
-            p.x += (dx / d) * 1.5
-            p.y += (dy / d) * 1.5
+          if (!coarse && mouse.x > -900) {
+            const dx = p.x - mouse.x, dy = p.y - mouse.y
+            const dSq = dx * dx + dy * dy
+            if (dSq > 1 && dSq < REPEL_DIST_SQ) {
+              const d = Math.sqrt(dSq)
+              p.x += (dx / d) * 1.5
+              p.y += (dy / d) * 1.5
+            }
           }
         }
-        ctx.fillStyle = 'rgba(21, 163, 72, 0.85)'
         ctx.beginPath()
         ctx.arc(p.x, p.y, 1.6, 0, 6.283)
         ctx.fill()
 
         for (let j = i + 1; j < pts.length; j++) {
-          const q = pts[j], d = Math.hypot(p.x - q.x, p.y - q.y)
-          if (d < 125) {
+          const q = pts[j]
+          const dx = p.x - q.x, dy = p.y - q.y
+          const dSq = dx * dx + dy * dy
+          if (dSq < LINK_DIST_SQ) {
+            const d = Math.sqrt(dSq)
             ctx.strokeStyle = `rgba(34, 197, 94, ${(1 - d / 125) * 0.4})`
-            ctx.lineWidth = 1
             ctx.beginPath()
             ctx.moveTo(p.x, p.y)
             ctx.lineTo(q.x, q.y)
@@ -123,13 +143,17 @@ function ParticleField() {
           }
         }
 
-        const md = Math.hypot(p.x - mouse.x, p.y - mouse.y)
-        if (md < 170) {
-          ctx.strokeStyle = `rgba(21, 163, 72, ${(1 - md / 170) * 0.7})`
-          ctx.beginPath()
-          ctx.moveTo(p.x, p.y)
-          ctx.lineTo(mouse.x, mouse.y)
-          ctx.stroke()
+        if (!coarse && mouse.x > -900) {
+          const mdx = p.x - mouse.x, mdy = p.y - mouse.y
+          const mdSq = mdx * mdx + mdy * mdy
+          if (mdSq < MOUSE_DIST_SQ) {
+            const md = Math.sqrt(mdSq)
+            ctx.strokeStyle = `rgba(21, 163, 72, ${(1 - md / 170) * 0.7})`
+            ctx.beginPath()
+            ctx.moveTo(p.x, p.y)
+            ctx.lineTo(mouse.x, mouse.y)
+            ctx.stroke()
+          }
         }
       }
       if (!reduce) raf = requestAnimationFrame(draw)
@@ -147,17 +171,28 @@ function ParticleField() {
       init()
       if (reduce) draw()
     }
+    const onVisibility = () => {
+      if (reduce) return
+      cancelAnimationFrame(raf)
+      if (!document.hidden) raf = requestAnimationFrame(draw)
+    }
 
     init()
     draw()
     window.addEventListener('resize', onResize)
-    window.addEventListener('pointermove', move)
-    document.addEventListener('mouseleave', leave)
+    if (!coarse) {
+      window.addEventListener('pointermove', move, { passive: true })
+      document.addEventListener('mouseleave', leave)
+    }
+    document.addEventListener('visibilitychange', onVisibility)
     return () => {
       cancelAnimationFrame(raf)
       window.removeEventListener('resize', onResize)
-      window.removeEventListener('pointermove', move)
-      document.removeEventListener('mouseleave', leave)
+      if (!coarse) {
+        window.removeEventListener('pointermove', move)
+        document.removeEventListener('mouseleave', leave)
+      }
+      document.removeEventListener('visibilitychange', onVisibility)
     }
   }, [])
 
@@ -227,7 +262,7 @@ function ParallaxImg({ src, alt, className = '' }) {
   const y = useTransform(scrollYProgress, [0, 1], ['-8%', '8%'])
   return (
     <div ref={ref} className={'pimg ' + className}>
-      <motion.img style={{ y, scale: 1.18 }} src={src} alt={alt} decoding="async" />
+      <motion.img style={{ y, scale: 1.18 }} src={src} alt={alt} loading="lazy" decoding="async" />
     </div>
   )
 }
@@ -322,18 +357,10 @@ function HeroVisual() {
               <stop offset="50%" stopColor="#86EFAC" stopOpacity="0.85" />
               <stop offset="100%" stopColor="#22C55E" stopOpacity="0" />
             </linearGradient>
-            <filter id="neonBlur" x="-30%" y="-30%" width="160%" height="160%">
-              <feGaussianBlur stdDeviation="18" result="blur" />
-              <feComposite in="SourceGraphic" in2="blur" operator="over" />
-            </filter>
-            <filter id="sparkGlow" x="-50%" y="-50%" width="200%" height="200%">
-              <feGaussianBlur stdDeviation="5" result="blur" />
-              <feComposite in="SourceGraphic" in2="blur" operator="over" />
-            </filter>
           </defs>
 
           {/* Deep Ambient Neon Back-Glow */}
-          <circle cx="270" cy="230" r="200" fill="none" stroke="url(#neonGradient)" strokeWidth="6" filter="url(#neonBlur)" />
+          <circle cx="270" cy="230" r="200" fill="none" stroke="url(#neonGradient)" strokeWidth="8" opacity="0.35" />
 
           {/* Moving Laser Beam Ring */}
           <circle cx="270" cy="230" r="200" fill="none" stroke="url(#laserGrad)" strokeWidth="3" className="laser-beam-ring" />
@@ -344,7 +371,7 @@ function HeroVisual() {
           {/* Satellite Orbit with Glowing Particle */}
           <g className="satellite-orbit">
             <circle cx="270" cy="230" r="180" fill="none" stroke="rgba(34, 197, 94, 0.25)" strokeWidth="1" />
-            <circle cx="450" cy="230" r="4.5" fill="#15A348" filter="url(#sparkGlow)" className="satellite-spark" />
+            <circle cx="450" cy="230" r="4.5" fill="#15A348" className="satellite-spark" />
           </g>
         </svg>
         <div className="neon-radial-ambient" />
@@ -362,6 +389,8 @@ function HeroVisual() {
           src="./assets/hero-new.jpg"
           alt="Ashique P K - Co-Founder & Managing Director"
           className="portrait-photo"
+          fetchPriority="high"
+          decoding="async"
         />
         <div className="portrait-fade-overlay" />
       </motion.div>
@@ -566,7 +595,7 @@ function Companies() {
                   title={`Visit ${ozfero.name} (${ozfero.url})`}
                   aria-label={`Visit ${ozfero.name} website`}
                 >
-                  <img src={ozfero.logo} alt="Ozfero Digital Solutions logo" />
+                  <img src={ozfero.logo} alt="Ozfero Digital Solutions logo" loading="lazy" decoding="async" />
                 </a>
                 <div className="meta-badge-row">
                   <span className="badge-highlight">Flagship Technology Venture</span>
@@ -639,7 +668,7 @@ function Companies() {
                     title={`Visit ${a.name} (${a.url})`}
                     aria-label={`Visit ${a.name} website`}
                   >
-                    <img src={a.logo} alt={a.name + ' logo'} />
+                    <img src={a.logo} alt={a.name + ' logo'} loading="lazy" decoding="async" />
                   </a>
 
                   <p className="place">{a.place}</p>
@@ -668,7 +697,19 @@ function Companies() {
               {associatedPartners.map((p, idx) => (
                 <Reveal key={p.name} delay={idx * 0.08}>
                   <div className="partner-pill">
-                    <span className="partner-icon">{p.icon || '🤝'}</span>
+                    <span className={p.image ? 'partner-icon has-photo' : 'partner-icon'}>
+                      {p.image ? (
+                        <img
+                          src={p.image}
+                          alt={p.name}
+                          className="partner-photo"
+                          loading="lazy"
+                          decoding="async"
+                        />
+                      ) : (
+                        p.icon || '🤝'
+                      )}
+                    </span>
                     <div className="partner-details">
                       <strong>{p.name}</strong>
                       <span>{p.role}</span>
@@ -693,12 +734,12 @@ function Products() {
         {products.map((p) => (
           <div className="product" key={p.name}>
             <Reveal>
-              <img className="ico" src={p.icon} alt={p.name + ' icon'} />
+              <img className="ico" src={p.icon} alt={p.name + ' icon'} loading="lazy" decoding="async" />
               <h3>{p.name}</h3>
               <p className="muted">{p.text}</p>
             </Reveal>
             <div className="shots" tabIndex={0} aria-label={p.name + ' screens'}>
-              {p.shots.map(([src, alt], i) => <img key={src} src={src} alt={alt} decoding="async" style={{ animationDelay: i * 0.7 + 's' }} />)}
+              {p.shots.map(([src, alt], i) => <img key={src} src={src} alt={alt} loading="lazy" decoding="async" style={{ animationDelay: i * 0.7 + 's' }} />)}
             </div>
           </div>
         ))}

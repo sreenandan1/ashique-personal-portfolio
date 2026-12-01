@@ -159,9 +159,7 @@ section {
 .btn.ghost {
     border-color: rgba(21, 163, 72, 0.35);
     color: var(--ink);
-    background: rgba(8, 16, 11, 0.78);
-    backdrop-filter: blur(8px);
-    -webkit-backdrop-filter: blur(8px);
+    background: rgba(8, 16, 11, 0.88);
 }
 
 .btn.ghost:hover {
@@ -197,13 +195,9 @@ section {
     z-index: 5;
     margin-top: -35px;
     margin-bottom: -35px;
-    background: linear-gradient(180deg, transparent, rgba(4, 9, 6, 0.88) 50%, transparent);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
+    background: linear-gradient(180deg, transparent, rgba(4, 9, 6, 0.92) 50%, transparent);
     -webkit-transform: translateZ(0);
     transform: translateZ(0);
-    mask-image: linear-gradient(to bottom, transparent, black 35%, black 65%, transparent);
-    -webkit-mask-image: linear-gradient(to bottom, transparent, black 35%, black 65%, transparent);
 }
 
 /* Header & Nav */
@@ -330,23 +324,21 @@ section {
 .aurora::after {
     content: "";
     position: absolute;
-    width: 640px;
-    height: 640px;
+    width: 720px;
+    height: 720px;
     border-radius: 50%;
-    filter: blur(140px);
-    opacity: 0.12;
+    will-change: transform;
 }
 
 .aurora::before {
-    background: #0d4a25;
+    background: radial-gradient(circle, rgba(13, 74, 37, 0.24) 0%, rgba(13, 74, 37, 0.08) 42%, transparent 70%);
     top: -180px;
     left: -120px;
     animation: drift 20s ease-in-out infinite alternate;
 }
 
 .aurora::after {
-    background: #083319;
-    opacity: 0.08;
+    background: radial-gradient(circle, rgba(8, 51, 25, 0.2) 0%, rgba(8, 51, 25, 0.06) 42%, transparent 70%);
     bottom: -260px;
     right: -140px;
     animation: drift 26s ease-in-out infinite alternate-reverse;
@@ -537,16 +529,14 @@ section {
     stroke-dasharray: 240 180 80 120;
     animation: laserFlow 11s linear infinite;
     transform-origin: 270px 230px;
-    filter: drop-shadow(0 0 8px rgb(21, 163, 72));
+    will-change: transform;
 }
 
 @keyframes laserFlow {
     from {
-        stroke-dashoffset: 0;
         transform: rotate(0deg);
     }
     to {
-        stroke-dashoffset: -1240;
         transform: rotate(360deg);
     }
 }
@@ -556,6 +546,7 @@ section {
     stroke-dasharray: 10 16;
     animation: orbitRotateRev 24s linear infinite;
     transform-origin: 270px 230px;
+    will-change: transform;
 }
 
 @keyframes orbitRotateRev {
@@ -571,6 +562,7 @@ section {
 .satellite-orbit {
     transform-origin: 270px 230px;
     animation: satelliteSpin 12s linear infinite;
+    will-change: transform;
 }
 
 @keyframes satelliteSpin {
@@ -588,25 +580,22 @@ section {
 
 @keyframes sparkPulse {
     0% {
-        r: 3.5;
-        opacity: 0.7;
+        opacity: 0.65;
     }
     100% {
-        r: 5.5;
         opacity: 1;
-        filter: drop-shadow(0 0 10px rgb(21, 163, 72));
     }
 }
 
 .neon-radial-ambient {
     position: absolute;
-    top: 10%;
-    right: 5%;
-    width: 280px;
-    height: 280px;
+    top: 4%;
+    right: 0%;
+    width: 340px;
+    height: 340px;
     border-radius: 50%;
-    background: radial-gradient(circle, rgba(21, 163, 72, 0.3), transparent 70%);
-    filter: blur(40px);
+    background: radial-gradient(circle, rgba(21, 163, 72, 0.24) 0%, rgba(21, 163, 72, 0.08) 42%, transparent 72%);
+    pointer-events: none;
 }
 
 .portrait-frame {
@@ -792,9 +781,7 @@ section {
     overflow: hidden;
     border-block: 1px solid var(--line);
     padding: 26px 0;
-    background: rgba(11, 21, 17, 0.7);
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
+    background: rgba(11, 21, 17, 0.9);
     -webkit-transform: translateZ(0);
     transform: translateZ(0);
     position: relative;
@@ -1047,7 +1034,6 @@ section {
     -webkit-transform: translateZ(0);
     -webkit-backface-visibility: hidden;
     backface-visibility: hidden;
-    will-change: transform, opacity;
     transition: border-color 0.3s;
 }
 
@@ -1068,6 +1054,7 @@ section {
 .tilt:hover {
     border-color: rgba(21, 163, 72, 0.45);
     box-shadow: 0 12px 32px rgba(0, 0, 0, 0.4);
+    will-change: transform;
 }
 
 .primary-feature {
@@ -1189,13 +1176,11 @@ section {
 
 /* Leadership & Ownership Box */
 .leadership-section {
-    background: rgba(9, 25, 17, 0.82);
+    background: rgba(9, 25, 17, 0.92);
     border: 1px solid rgba(21, 163, 72, 0.22);
     border-radius: 18px;
     padding: 18px 20px;
     margin-top: 20px;
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
 }
 
 .leadership-title {
@@ -1378,7 +1363,7 @@ section {
 
 .partners-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
     gap: 14px;
 }
 
@@ -1391,11 +1376,9 @@ section {
     align-items: center;
     gap: 14px;
     padding: 14px 18px;
-    background: rgba(8, 16, 11, 0.92);
+    background: rgba(8, 16, 11, 0.94);
     border: 1px solid rgba(21, 163, 72, 0.22);
     border-radius: 14px;
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
     width: 100%;
     transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
 }
@@ -1411,12 +1394,26 @@ section {
     display: flex;
     align-items: center;
     justify-content: center;
-    width: 40px;
-    height: 40px;
+    width: 48px;
+    height: 48px;
     background: rgba(21, 163, 72, 0.12);
     border: 1px solid rgba(21, 163, 72, 0.3);
-    border-radius: 10px;
+    border-radius: 50%;
     flex-shrink: 0;
+    overflow: hidden;
+}
+
+.partner-icon.has-photo {
+    border-color: rgba(21, 163, 72, 0.45);
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
+}
+
+.partner-photo {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 25%;
+    display: block;
 }
 
 .partner-details strong {
@@ -1615,12 +1612,10 @@ section {
     text-transform: uppercase;
     letter-spacing: 0.06em;
     color: #86efac;
-    background: rgba(4, 9, 6, 0.88);
+    background: rgba(4, 9, 6, 0.9);
     border: 1px solid rgba(21, 163, 72, 0.4);
     padding: 5px 12px;
     border-radius: 999px;
-    backdrop-filter: blur(8px);
-    -webkit-backdrop-filter: blur(8px);
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
 }
 

@@ -10,9 +10,9 @@ export const aboutQuote = "I believe in thinking beyond boundaries, turning idea
 export const aboutExtra = `${aboutP2} ${aboutP3}`
 
 export const associatedPartners = [
-  { name: "Abdul Rasheed", role: "Associated Partner", icon: "🤝" },
-  { name: "Noufal Muhammed", role: "Associated Partner", icon: "🤝" },
-  { name: "Najad Abdul Salam", role: "Associated Partner", icon: "🤝" },
+  { name: "Abdul Rasheed", role: "Associated Partner", icon: "🤝", image: "./assets/partner-abdul-rasheed.jpg" },
+  { name: "Noufal Muhammed", role: "Associated Partner", icon: "🤝", image: "./assets/partner-noufal-muhammed.jpg" },
+  { name: "Najad Abdul Salam", role: "Associated Partner", icon: "🤝", image: "./assets/partner-najad-abdul-salam.jpg" },
   { name: "Omar Salih", role: "Associated Partner", icon: "🤝" },
   { name: "Saidalavi", role: "Associated Partner", icon: "🤝" }
 ]
