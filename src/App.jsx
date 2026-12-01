@@ -1,15 +1,47 @@
 import { useEffect, useRef, useState } from 'react'
-import { motion, useScroll, useSpring, useTransform, useMotionValue, useReducedMotion } from 'framer-motion'
+import { motion, useScroll, useSpring, useTransform, useMotionValue, useReducedMotion, useInView } from 'framer-motion'
 import { book, phone, roles, statement, aboutText, aboutP2, aboutP3, aboutQuote, aboutExtra, logos, ozfero, associations, associatedPartners, products, moments, stats } from './data.js'
 
 const ease = [0.22, 1, 0.36, 1]
 
 function Reveal({ children, delay = 0, y = 36, className = '', as = 'div' }) {
   const reduce = useReducedMotion()
+  const ref = useRef(null)
+  const inView = useInView(ref, { once: true, amount: 0.1 })
+  const [shown, setShown] = useState(false)
   const M = motion[as]
+
+  useEffect(() => {
+    if (shown || inView || reduce) {
+      if (!shown) setShown(true)
+      return
+    }
+    const check = () => {
+      const el = ref.current
+      if (!el) return
+      const r = el.getBoundingClientRect()
+      if (r.top < window.innerHeight * 0.96 && r.bottom > 0) {
+        setShown(true)
+      }
+    }
+    check()
+    window.addEventListener('scroll', check, { passive: true })
+    window.addEventListener('resize', check, { passive: true })
+    return () => {
+      window.removeEventListener('scroll', check)
+      window.removeEventListener('resize', check)
+    }
+  }, [shown, inView, reduce])
+
   return (
-    <M className={className} initial={reduce ? false : { opacity: 0, y }} whileInView={{ opacity: 1, y: 0 }}
-       viewport={{ once: true, margin: '-80px' }} transition={{ duration: 0.8, delay, ease }}>
+    <M
+      ref={ref}
+      className={className}
+      initial={reduce ? false : { opacity: 0, y }}
+      animate={reduce || shown ? { opacity: 1, y: 0 } : { opacity: 0, y }}
+      transition={{ duration: 0.8, delay, ease }}
+      style={{ willChange: shown ? 'auto' : 'transform, opacity' }}
+    >
       {children}
     </M>
   )
@@ -176,16 +208,17 @@ function Tilt({ children, className = '' }) {
   )
 }
 
-function Word({ w, i, n, p }) {
+function Word({ w, i, n, p, reduce }) {
   const o = useTransform(p, [i / n, (i + 1) / n], [0.18, 1])
-  return <motion.span style={{ opacity: o }}>{w} </motion.span>
+  return <motion.span style={{ opacity: reduce ? 1 : o }}>{w} </motion.span>
 }
 
 function ScrollText({ text }) {
+  const reduce = useReducedMotion()
   const ref = useRef(null)
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start 85%', 'end 55%'] })
   const ws = text.split(' ')
-  return <p ref={ref} className="scrolltext">{ws.map((w, i) => <Word key={i} w={w} i={i} n={ws.length} p={scrollYProgress} />)}</p>
+  return <p ref={ref} className="scrolltext">{ws.map((w, i) => <Word key={i} w={w} i={i} n={ws.length} p={scrollYProgress} reduce={reduce} />)}</p>
 }
 
 function ParallaxImg({ src, alt, className = '' }) {
@@ -194,7 +227,7 @@ function ParallaxImg({ src, alt, className = '' }) {
   const y = useTransform(scrollYProgress, [0, 1], ['-8%', '8%'])
   return (
     <div ref={ref} className={'pimg ' + className}>
-      <motion.img style={{ y, scale: 1.18 }} src={src} alt={alt} loading="lazy" />
+      <motion.img style={{ y, scale: 1.18 }} src={src} alt={alt} decoding="async" />
     </div>
   )
 }
@@ -341,6 +374,7 @@ function HeroVisual() {
         transition={{ repeat: Infinity, duration: 4.8, ease: "easeInOut" }}
         initial={{ opacity: 0, x: 20 }}
         whileInView={{ opacity: 1, x: 0 }}
+        viewport={{ once: true, amount: 0.1 }}
       >
         <div className="badge-pulse-dot" />
         <div>
@@ -356,6 +390,7 @@ function HeroVisual() {
         transition={{ repeat: Infinity, duration: 5.2, ease: "easeInOut", delay: 0.4 }}
         initial={{ opacity: 0, x: 20 }}
         whileInView={{ opacity: 1, x: 0 }}
+        viewport={{ once: true, amount: 0.1 }}
       >
         <span className="badge-icon-globe">🇮🇳</span>
         <div>
@@ -371,6 +406,7 @@ function HeroVisual() {
         transition={{ repeat: Infinity, duration: 5.4, ease: "easeInOut" }}
         initial={{ opacity: 0, x: -20 }}
         whileInView={{ opacity: 1, x: 0 }}
+        viewport={{ once: true, amount: 0.1 }}
       >
         <span className="badge-icon-globe">🌐</span>
         <div>
@@ -662,7 +698,7 @@ function Products() {
               <p className="muted">{p.text}</p>
             </Reveal>
             <div className="shots" tabIndex={0} aria-label={p.name + ' screens'}>
-              {p.shots.map(([src, alt], i) => <img key={src} src={src} alt={alt} loading="lazy" style={{ animationDelay: i * 0.7 + 's' }} />)}
+              {p.shots.map(([src, alt], i) => <img key={src} src={src} alt={alt} decoding="async" style={{ animationDelay: i * 0.7 + 's' }} />)}
             </div>
           </div>
         ))}

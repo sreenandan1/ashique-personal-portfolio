@@ -27,6 +27,7 @@
 html {
     scroll-behavior: smooth;
     scroll-padding-top: 80px;
+    overflow-x: clip;
 }
 
 body {
@@ -35,12 +36,14 @@ body {
     color: var(--ink);
     font: 400 1.05rem/1.65 var(--body);
     overflow-x: hidden;
+    overflow-x: clip;
     -webkit-font-smoothing: antialiased;
 }
 
 main {
     position: relative;
     z-index: 1;
+    overflow-x: clip;
 }
 
 img {
@@ -158,6 +161,7 @@ section {
     color: var(--ink);
     background: rgba(8, 16, 11, 0.78);
     backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
 }
 
 .btn.ghost:hover {
@@ -196,6 +200,8 @@ section {
     background: linear-gradient(180deg, transparent, rgba(4, 9, 6, 0.88) 50%, transparent);
     backdrop-filter: blur(12px);
     -webkit-backdrop-filter: blur(12px);
+    -webkit-transform: translateZ(0);
+    transform: translateZ(0);
     mask-image: linear-gradient(to bottom, transparent, black 35%, black 65%, transparent);
     -webkit-mask-image: linear-gradient(to bottom, transparent, black 35%, black 65%, transparent);
 }
@@ -207,6 +213,9 @@ section {
     z-index: 50;
     background: rgba(4, 9, 6, 0.85);
     backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    -webkit-transform: translateZ(0);
+    transform: translateZ(0);
     border-bottom: 1px solid var(--line);
 }
 
@@ -264,6 +273,8 @@ section {
     pointer-events: none;
     z-index: 0;
     overflow: hidden;
+    -webkit-transform: translateZ(0);
+    transform: translateZ(0);
 }
 
 .global-bg .aurora {
@@ -664,6 +675,8 @@ section {
     background: rgba(8, 16, 11, 0.88);
     backdrop-filter: blur(16px);
     -webkit-backdrop-filter: blur(16px);
+    -webkit-transform: translateZ(0);
+    will-change: transform, opacity;
     border: 1px solid rgba(21, 163, 72, 0.28);
     box-shadow: 0 14px 34px rgba(0, 0, 0, 0.6), 0 0 20px rgba(21, 163, 72, 0.14);
 }
@@ -781,6 +794,9 @@ section {
     padding: 26px 0;
     background: rgba(11, 21, 17, 0.7);
     backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    -webkit-transform: translateZ(0);
+    transform: translateZ(0);
     position: relative;
     z-index: 1;
 }
@@ -791,6 +807,8 @@ section {
     width: max-content;
     animation: scroll 32s linear infinite;
     align-items: center;
+    -webkit-transform: translateZ(0);
+    will-change: transform;
 }
 
 .marquee:hover .track {
@@ -869,12 +887,17 @@ section {
     overflow: hidden;
     border-radius: 28px;
     border: 1px solid var(--line);
+    isolation: isolate;
+    -webkit-transform: translateZ(0);
+    transform: translateZ(0);
 }
 
 .pimg img {
     width: 100%;
     height: 100%;
     object-fit: cover;
+    -webkit-transform: translateZ(0);
+    will-change: transform;
 }
 
 .pimg.tall {
@@ -1021,7 +1044,10 @@ section {
     border-radius: 26px;
     padding: 30px;
     overflow: hidden;
-    will-change: transform;
+    -webkit-transform: translateZ(0);
+    -webkit-backface-visibility: hidden;
+    backface-visibility: hidden;
+    will-change: transform, opacity;
     transition: border-color 0.3s;
 }
 
@@ -1169,6 +1195,7 @@ section {
     padding: 18px 20px;
     margin-top: 20px;
     backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
 }
 
 .leadership-title {
@@ -1368,6 +1395,7 @@ section {
     border: 1px solid rgba(21, 163, 72, 0.22);
     border-radius: 14px;
     backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
     width: 100%;
     transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
 }
@@ -1592,6 +1620,7 @@ section {
     padding: 5px 12px;
     border-radius: 999px;
     backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
 }
 
@@ -2027,6 +2056,8 @@ footer {
         background: rgba(8, 16, 11, 0.92);
         backdrop-filter: blur(24px);
         -webkit-backdrop-filter: blur(24px);
+        -webkit-transform: translateZ(0);
+        transform: translateZ(0);
         border: 1px solid rgba(21, 163, 72, 0.3);
         border-radius: 24px;
         box-shadow: 0 12px 32px rgba(0, 0, 0, 0.75), 0 0 18px rgba(21, 163, 72, 0.16);
