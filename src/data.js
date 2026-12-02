@@ -1,4 +1,22 @@
 // EDIT YOUR LINKS AND TEXT HERE
+const ROUTE_SLUGS = ['about', 'ventures', 'companies', 'products', 'moments', 'faq', 'contact']
+
+export function assetUrl(path) {
+  if (!path || !path.startsWith('./')) return path
+  if (typeof document !== 'undefined') {
+    const meta = document.querySelector('meta[name="asset-prefix"]')
+    const prefix = meta ? meta.getAttribute('content') : '.'
+    const pathname = window.location.pathname.replace(/\/+$/, '')
+    const lastSeg = pathname.split('/').filter(Boolean).pop()
+    if (ROUTE_SLUGS.includes(lastSeg)) {
+      const rootPath = pathname.slice(0, -lastSeg.length) || '/'
+      return rootPath.replace(/\/+$/, '') + '/' + path.slice(2)
+    }
+    if (prefix === '..') return '../' + path.slice(2)
+  }
+  return path
+}
+
 export const book = "https://wa.me/971585544961?text=Hi%20Ashique%2C%20I%27d%20like%20to%20book%20a%20meeting."
 export const phone = "+971 58 554 4961"
 export const roles = ["Co-Founder & MD", "India based Investment Team Executive", "Technology Entrepreneur", "Product Builder", "Digital Transformation Leader"]
@@ -142,5 +160,28 @@ export const moments = [
     title: "Dubai Fitness Challenge",
     subtitle: "Representing Ozfero Digital Solutions with pride at Dubai's flagship fitness event",
     alt: "Ashique P K in Ozfero Puma jersey giving thumbs-up with Dubai skyscrapers in the background"
+  }
+]
+
+export const faqs = [
+  {
+    q: "Who is Ashique P K?",
+    a: "Ashique P K is a UAE-based technology entrepreneur, 2K Global Entrepreneur, Co-Founder & Managing Director of Ozfero Digital Solutions in Dubai, and an India-based Investment Team Executive originally from Kerala, India."
+  },
+  {
+    q: "What does Ozfero Digital Solutions build?",
+    a: "Ozfero Digital Solutions builds custom software, web and mobile applications, SaaS products, CRM & business management systems, HRMS, attendance & payroll solutions, and business automation tools for businesses in the UAE and globally."
+  },
+  {
+    q: "What are the flagship products by Ozfero?",
+    a: "Ozfero's key products include Ozfero Offers (a digital deals, discounts, and hidden offers discovery platform in the UAE) and the Ozfero Attendance & Payroll Application (a smart workforce management, attendance tracking, and payroll system)."
+  },
+  {
+    q: "Which organisations is Ashique P K associated with?",
+    a: "Alongside leading Ozfero Digital Solutions, Ashique P K is professionally associated with WE4V Events Dubai (management coordination), Wavenpixel (premium events & experiences in Dubai), and Kickform Sports Academy UAE (football coaching and player development)."
+  },
+  {
+    q: "How can I book a meeting or collaborate with Ashique P K?",
+    a: "You can book a meeting directly via WhatsApp using the Book a Meeting button or call +971 58 554 4961 for technology projects, SaaS partnerships, event collaborations, or investment discussions."
   }
 ]

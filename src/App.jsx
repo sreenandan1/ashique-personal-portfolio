@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { motion, useScroll, useSpring, useTransform, useMotionValue, useReducedMotion, useInView } from 'framer-motion'
-import { book, phone, roles, statement, aboutText, aboutP2, aboutP3, aboutQuote, aboutExtra, logos, ozfero, associations, associatedPartners, products, moments, stats } from './data.js'
+import { assetUrl, book, phone, roles, statement, aboutText, aboutP2, aboutP3, aboutQuote, aboutExtra, logos, ozfero, associations, associatedPartners, products, moments, stats } from './data.js'
 
 const ease = [0.22, 1, 0.36, 1]
 
@@ -386,7 +386,7 @@ function HeroVisual() {
       >
         <div className="portrait-hologram-shimmer" />
         <img
-          src="./assets/hero-new.jpg"
+          src={assetUrl('./assets/hero-new.jpg')}
           alt="Ashique P K - Co-Founder & Managing Director"
           className="portrait-photo"
           fetchPriority="high"
@@ -524,7 +524,7 @@ function Marquee() {
             title={`Visit ${l.name} (${l.url})`}
             aria-label={`Visit ${l.name} website`}
           >
-            <img src={l.src} alt={i < logos.length ? l.name : ''} />
+            <img src={assetUrl(l.src)} alt={i < logos.length ? l.name : ''} />
           </a>
         ))}
       </div>
@@ -536,7 +536,7 @@ function About() {
   return (
     <section className="about" id="about">
       <div className="wrap aboutgrid">
-        <Reveal><ParallaxImg src="./assets/about.jpg" alt="Ashique P K standing outdoors among tropical plants" className="tall" /></Reveal>
+        <Reveal><ParallaxImg src={assetUrl('./assets/about.jpg')} alt="Ashique P K standing outdoors among tropical plants" className="tall" /></Reveal>
         <div>
           <Reveal as="h2">About</Reveal>
           <ScrollText text={aboutText} />
@@ -595,7 +595,7 @@ function Companies() {
                   title={`Visit ${ozfero.name} (${ozfero.url})`}
                   aria-label={`Visit ${ozfero.name} website`}
                 >
-                  <img src={ozfero.logo} alt="Ozfero Digital Solutions logo" loading="lazy" decoding="async" />
+                  <img src={assetUrl(ozfero.logo)} alt="Ozfero Digital Solutions logo" loading="lazy" decoding="async" />
                 </a>
                 <div className="meta-badge-row">
                   <span className="badge-highlight">Flagship Technology Venture</span>
@@ -668,7 +668,7 @@ function Companies() {
                     title={`Visit ${a.name} (${a.url})`}
                     aria-label={`Visit ${a.name} website`}
                   >
-                    <img src={a.logo} alt={a.name + ' logo'} loading="lazy" decoding="async" />
+                    <img src={assetUrl(a.logo)} alt={a.name + ' logo'} loading="lazy" decoding="async" />
                   </a>
 
                   <p className="place">{a.place}</p>
@@ -700,7 +700,7 @@ function Companies() {
                     <span className={p.image ? 'partner-icon has-photo' : 'partner-icon'}>
                       {p.image ? (
                         <img
-                          src={p.image}
+                          src={assetUrl(p.image)}
                           alt={p.name}
                           className="partner-photo"
                           loading="lazy"
@@ -734,12 +734,12 @@ function Products() {
         {products.map((p) => (
           <div className="product" key={p.name}>
             <Reveal>
-              <img className="ico" src={p.icon} alt={p.name + ' icon'} loading="lazy" decoding="async" />
+              <img className="ico" src={assetUrl(p.icon)} alt={p.name + ' icon'} loading="lazy" decoding="async" />
               <h3>{p.name}</h3>
               <p className="muted">{p.text}</p>
             </Reveal>
             <div className="shots" tabIndex={0} aria-label={p.name + ' screens'}>
-              {p.shots.map(([src, alt], i) => <img key={src} src={src} alt={alt} loading="lazy" decoding="async" style={{ animationDelay: i * 0.7 + 's' }} />)}
+              {p.shots.map(([src, alt], i) => <img key={src} src={assetUrl(src)} alt={alt} loading="lazy" decoding="async" style={{ animationDelay: i * 0.7 + 's' }} />)}
             </div>
           </div>
         ))}
@@ -762,11 +762,11 @@ function Moments() {
           {moments.map((m, idx) => (
             <Reveal key={m.src} delay={idx * 0.1}>
               <div className="moment-card">
-                <ParallaxImg src={m.src} alt={m.alt} />
+                <ParallaxImg src={assetUrl(m.src)} alt={m.alt} />
                 <div className="moment-overlay">
                   <span className="moment-badge">{m.tag}</span>
                   <div className="moment-content">
-                    <h4>{m.title}</h4>
+                    <h3>{m.title}</h3>
                     <p>{m.subtitle}</p>
                   </div>
                 </div>
@@ -841,7 +841,35 @@ function MobileTabBar() {
   )
 }
 
+const SECTION_ROUTES = {
+  about: 'about',
+  ventures: 'companies',
+  companies: 'companies',
+  products: 'products',
+  moments: 'moments',
+  contact: 'contact',
+}
+
+function scrollToSection(sectionId) {
+  const el = document.getElementById(sectionId)
+  if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' })
+}
+
 export default function App() {
+  useEffect(() => {
+    const seg = window.location.pathname.replace(/\/+$/, '').split('/').filter(Boolean).pop()
+    const targetId = SECTION_ROUTES[seg]
+    if (targetId) {
+      const id = setTimeout(() => scrollToSection(targetId), 120)
+      return () => clearTimeout(id)
+    }
+  }, [])
+
+  const onFooterNav = (e, sectionId) => {
+    e.preventDefault()
+    scrollToSection(sectionId)
+  }
+
   return (
     <>
       <Progress /><CursorGlow /><Nav />
@@ -867,7 +895,19 @@ export default function App() {
         <div className="section-blur" aria-hidden="true" />
         <Contact />
       </main>
-      <footer>© 2026 Ashique P K. Co-Founder, Ozfero Digital Solutions, Dubai, UAE.</footer>
+      <footer>
+        <div className="wrap footer-inner">
+          <nav className="footer-nav" aria-label="Footer Navigation">
+            <a href={assetUrl('./')} onClick={(e) => onFooterNav(e, 'top')}>Home</a>
+            <a href={assetUrl('./about/')} onClick={(e) => onFooterNav(e, 'about')}>About</a>
+            <a href={assetUrl('./ventures/')} onClick={(e) => onFooterNav(e, 'companies')}>Companies &amp; Ventures</a>
+            <a href={assetUrl('./products/')} onClick={(e) => onFooterNav(e, 'products')}>Products</a>
+            <a href={assetUrl('./moments/')} onClick={(e) => onFooterNav(e, 'moments')}>Moments</a>
+            <a href={assetUrl('./contact/')} onClick={(e) => onFooterNav(e, 'contact')}>Contact</a>
+          </nav>
+          <p className="footer-copy">© 2026 Ashique P K. Co-Founder &amp; MD, Ozfero Digital Solutions, Dubai, UAE.</p>
+        </div>
+      </footer>
       <MobileTabBar />
     </>
   )

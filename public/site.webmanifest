@@ -1,0 +1,27 @@
+{
+  "name": "Ashique P K — Portfolio",
+  "short_name": "Ashique P K",
+  "description": "Official portfolio of Ashique P K, 2K Global Entrepreneur, Co-Founder & MD of Ozfero Digital Solutions, and India based Investment Team Executive.",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#040906",
+  "theme_color": "#040906",
+  "icons": [
+    {
+      "src": "./favicon-48.png",
+      "sizes": "48x48",
+      "type": "image/png"
+    },
+    {
+      "src": "./favicon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

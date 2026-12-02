@@ -4,18 +4,27 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="theme-color" content="#040906" />
+  <meta name="asset-prefix" content="." />
 
   <!-- Primary Meta Tags -->
   <title>Ashique P K | 2K Global Entrepreneur, Co-Founder &amp; MD - Ozfero Digital Solutions</title>
   <meta name="title" content="Ashique P K | 2K Global Entrepreneur, Co-Founder &amp; MD - Ozfero Digital Solutions" />
-  <meta name="description" content="Official portfolio of Ashique P K, a UAE-based technology entrepreneur, 2K Global Entrepreneur, Co-Founder &amp; Managing Director of Ozfero Digital Solutions, and India based Investment Team Executive. Associated with WE4V Events, Wave N Pixel Events, and Kick Form Sports Academy." />
-  <meta name="keywords" content="Ashique P K, Ashique PK, Ozfero Digital Solutions, Dubai entrepreneur, UAE technology leader, Co-Founder Ozfero, India based Investment Team Executive, 2K Global Entrepreneur, WE4V Events Dubai, Wave N Pixel Dubai, Kick Form Sports Academy, technology entrepreneur Dubai, business automation UAE, SaaS products Dubai" />
+  <meta name="description" content="Official portfolio of Ashique P K, a UAE-based technology entrepreneur, 2K Global Entrepreneur, Co-Founder &amp; Managing Director of Ozfero Digital Solutions, and India based Investment Team Executive. Associated with WE4V Events, Wavenpixel, and Kickform Sports Academy." />
+  <meta name="keywords" content="Ashique P K, Ashique PK, Ashique P.K., Ozfero Digital Solutions, Ozfero Offers, Dubai entrepreneur, UAE technology leader, Co-Founder Ozfero, India based Investment Team Executive, 2K Global Entrepreneur, WE4V Events Dubai, Wavenpixel Dubai, Kickform Sports Academy, software development Dubai, SaaS products UAE, attendance payroll app UAE" />
   <meta name="author" content="Ashique P K" />
+  <meta name="application-name" content="Ashique P K" />
+  <meta name="language" content="English" />
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+  <meta name="googlebot" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+  <link rel="canonical" href="__SITE_URL__" />
 
-  <!-- Favicon & Icons -->
-  <link rel="icon" type="image/png" href="./assets/logo-ozfero.png" />
-  <link rel="apple-touch-icon" href="./assets/logo-ozfero.png" />
+  <!-- Favicon & Icons (Square Google-Compliant Icons) -->
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+  <link rel="icon" type="image/png" sizes="48x48" href="./favicon-48.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./favicon-192.png" />
+  <link rel="shortcut icon" href="./favicon-48.png" />
+  <link rel="apple-touch-icon" sizes="192x192" href="./favicon-192.png" />
+  <link rel="manifest" href="./site.webmanifest" />
   <link rel="preload" as="image" href="./assets/hero-new.jpg" fetchpriority="high" />
 
   <!-- Geographic / Local SEO -->
@@ -26,11 +35,19 @@
 
   <!-- Open Graph / Facebook / WhatsApp / LinkedIn -->
   <meta property="og:type" content="profile" />
+  <meta property="og:url" content="__SITE_URL__" />
+  <meta property="og:locale" content="en_AE" />
+  <meta property="og:locale:alternate" content="en_IN" />
+  <meta property="og:locale:alternate" content="en_US" />
   <meta property="og:title" content="Ashique P K | 2K Global Entrepreneur &amp; Co-Founder, Ozfero Digital Solutions" />
   <meta property="og:description" content="UAE-based technology entrepreneur, Co-Founder &amp; Managing Director of Ozfero Digital Solutions, and India based Investment Team Executive." />
-  <meta property="og:image" content="./assets/hero-new.jpg" />
+  <meta property="og:image" content="__SITE_URL__assets/hero-new.jpg" />
+  <meta property="og:image:secure_url" content="__SITE_URL__assets/hero-new.jpg" />
+  <meta property="og:image:type" content="image/jpeg" />
+  <meta property="og:image:width" content="859" />
+  <meta property="og:image:height" content="1024" />
   <meta property="og:image:alt" content="Ashique P K - Technology Entrepreneur and Co-Founder &amp; MD of Ozfero Digital Solutions" />
-  <meta property="og:site_name" content="Ashique P K Portfolio" />
+  <meta property="og:site_name" content="Ashique P K" />
   <meta property="profile:first_name" content="Ashique" />
   <meta property="profile:last_name" content="P K" />
 
@@ -38,73 +55,175 @@
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Ashique P K | 2K Global Entrepreneur &amp; Co-Founder, Ozfero Digital Solutions" />
   <meta name="twitter:description" content="UAE-based technology entrepreneur, Co-Founder &amp; Managing Director of Ozfero Digital Solutions, and India based Investment Team Executive." />
-  <meta name="twitter:image" content="./assets/hero-new.jpg" />
+  <meta name="twitter:image" content="__SITE_URL__assets/hero-new.jpg" />
+  <meta name="twitter:image:alt" content="Ashique P K - Co-Founder &amp; Managing Director of Ozfero Digital Solutions" />
 
   <!-- Fonts Preconnect -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet" />
 
-  <!-- Structured Data (Schema.org JSON-LD for Google Search Knowledge Graph) -->
+  <!-- Structured Data (Schema.org JSON-LD for Google Search Knowledge Graph, Sitelinks & Rich Results) -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@graph": [
       {
-        "@type": "Person",
-        "@id": "#ashiquepk",
+        "@type": "WebSite",
+        "@id": "__SITE_URL__#website",
         "name": "Ashique P K",
+        "alternateName": ["Ashique PK", "Ashique P K Portfolio"],
+        "url": "__SITE_URL__",
+        "description": "Official portfolio of Ashique P K, 2K Global Entrepreneur, Co-Founder & Managing Director of Ozfero Digital Solutions, and India based Investment Team Executive.",
+        "inLanguage": "en",
+        "publisher": {
+          "@id": "__SITE_URL__#ashiquepk"
+        }
+      },
+      {
+        "@type": "ProfilePage",
+        "@id": "__SITE_URL__#profilepage",
+        "url": "__SITE_URL__",
+        "name": "Ashique P K | 2K Global Entrepreneur, Co-Founder & MD - Ozfero Digital Solutions",
+        "dateCreated": "2026-01-01T00:00:00+04:00",
+        "dateModified": "2026-12-02T00:00:00+04:00",
+        "isPartOf": {
+          "@id": "__SITE_URL__#website"
+        },
+        "mainEntity": {
+          "@id": "__SITE_URL__#ashiquepk"
+        }
+      },
+      {
+        "@type": "Person",
+        "@id": "__SITE_URL__#ashiquepk",
+        "name": "Ashique P K",
+        "alternateName": ["Ashique PK", "Ashique P.K.", "2K Global Entrepreneur"],
+        "url": "__SITE_URL__",
+        "telephone": "+971-58-554-4961",
         "jobTitle": [
           "Co-Founder & Managing Director",
           "India based Investment Team Executive",
           "Technology Entrepreneur"
         ],
         "worksFor": {
-          "@type": "Organization",
-          "name": "Ozfero Digital Solutions",
-          "location": {
-            "@type": "Place",
-            "address": {
-              "@type": "PostalAddress",
-              "addressLocality": "Dubai",
-              "addressCountry": "AE"
-            }
-          }
+          "@id": "__SITE_URL__#ozfero"
         },
+        "affiliation": [
+          {
+            "@type": "Organization",
+            "name": "WE4V Events",
+            "url": "https://we4vevents.com/"
+          },
+          {
+            "@type": "Organization",
+            "name": "Wavenpixel",
+            "url": "https://wavenpixel.com/"
+          },
+          {
+            "@type": "SportsOrganization",
+            "name": "Kickform Sports Academy",
+            "url": "https://kickformuae.com/"
+          }
+        ],
         "description": "Ashique P K is a UAE-based entrepreneur, technology professional and business leader, Co-Founder & Managing Director of Ozfero Digital Solutions, and India based Investment Team Executive.",
-        "image": "./assets/hero-new.jpg",
+        "image": {
+          "@type": "ImageObject",
+          "url": "__SITE_URL__assets/hero-new.jpg",
+          "width": 859,
+          "height": 1024
+        },
         "nationality": {
           "@type": "Country",
           "name": "India"
         },
+        "homeLocation": {
+          "@type": "Place",
+          "name": "Dubai, United Arab Emirates"
+        },
         "address": {
           "@type": "PostalAddress",
           "addressLocality": "Dubai",
-          "addressCountry": "United Arab Emirates"
+          "addressCountry": "AE"
         },
         "knowsAbout": [
           "Technology Entrepreneurship",
           "Digital Transformation",
           "SaaS Product Development",
+          "Custom Software & Web Development",
           "Business Automation",
+          "HRMS & Payroll Systems",
           "Investment Team Operations",
           "Events & Sports Management"
         ]
       },
       {
         "@type": "Organization",
-        "@id": "#ozfero",
+        "@id": "__SITE_URL__#ozfero",
         "name": "Ozfero Digital Solutions",
+        "url": "https://ozfero.com/",
         "founder": {
-          "@id": "#ashiquepk"
+          "@id": "__SITE_URL__#ashiquepk"
         },
-        "logo": "./assets/logo-ozfero.png",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "__SITE_URL__assets/logo-ozfero.png"
+        },
         "address": {
           "@type": "PostalAddress",
           "addressLocality": "Dubai",
           "addressCountry": "AE"
         },
-        "description": "Flagship technology venture offering custom software, SaaS products, mobile apps, HRMS, attendance & payroll solutions, and business automation."
+        "description": "Flagship technology venture offering custom software, SaaS products, mobile apps, HRMS, attendance & payroll solutions, and business automation.",
+        "hasOfferCatalog": {
+          "@type": "OfferCatalog",
+          "name": "Ozfero Digital Solutions Services",
+          "itemListElement": [
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Custom Software & Web Development" } },
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Mobile Application Development" } },
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "SaaS Product Development" } },
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "CRM & Business Management Systems" } },
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "HRMS & Attendance & Payroll Solutions" } },
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Business Automation" } }
+          ]
+        }
+      },
+      {
+        "@type": "ItemList",
+        "@id": "__SITE_URL__#products",
+        "name": "Products by Ozfero Digital Solutions",
+        "itemListElement": [
+          {
+            "@type": "SoftwareApplication",
+            "position": 1,
+            "name": "Ozfero Offers",
+            "applicationCategory": "BusinessApplication",
+            "operatingSystem": "Android, iOS, Web",
+            "description": "A digital deals and offers discovery platform developed by Ozfero Digital Solutions in the UAE, connecting businesses with customers.",
+            "creator": { "@id": "__SITE_URL__#ozfero" }
+          },
+          {
+            "@type": "SoftwareApplication",
+            "position": 2,
+            "name": "Attendance & Payroll Application",
+            "applicationCategory": "BusinessApplication",
+            "operatingSystem": "Android, iOS, Web",
+            "description": "A smart workforce management solution by Ozfero Digital Solutions for employee attendance, workforce monitoring, and payroll management.",
+            "creator": { "@id": "__SITE_URL__#ozfero" }
+          }
+        ]
+      },
+      {
+        "@type": "SiteNavigationElement",
+        "name": ["Home", "About", "Companies & Ventures", "Products", "Moments", "Contact"],
+        "url": [
+          "__SITE_URL__",
+          "__SITE_URL__about/",
+          "__SITE_URL__ventures/",
+          "__SITE_URL__products/",
+          "__SITE_URL__moments/",
+          "__SITE_URL__contact/"
+        ]
       }
     ]
   }
@@ -112,6 +231,22 @@
 </head>
 <body>
   <div id="root"></div>
+  <noscript>
+    <main>
+      <h1>Ashique P K — 2K Global Entrepreneur &amp; Co-Founder, Ozfero Digital Solutions</h1>
+      <p>UAE-based technology entrepreneur, Co-Founder &amp; Managing Director of Ozfero Digital Solutions (Dubai, UAE), and India-based Investment Team Executive.</p>
+      <nav aria-label="Primary Sections">
+        <ul>
+          <li><a href="__SITE_URL__">Home — Ashique P K</a></li>
+          <li><a href="__SITE_URL__about/">About Ashique P K</a></li>
+          <li><a href="__SITE_URL__ventures/">Companies &amp; Ventures (Ozfero, WE4V Events, Wavenpixel, Kickform)</a></li>
+          <li><a href="__SITE_URL__products/">Products by Ozfero (Ozfero Offers &amp; Attendance &amp; Payroll App)</a></li>
+          <li><a href="__SITE_URL__moments/">Moments &amp; Community</a></li>
+          <li><a href="__SITE_URL__contact/">Contact &amp; Book a Meeting (+971 58 554 4961)</a></li>
+        </ul>
+      </nav>
+    </main>
+  </noscript>
   <script type="module" src="/src/main.jsx"></script>
 </body>
 </html>
