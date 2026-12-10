@@ -451,14 +451,14 @@ function Nav() {
   return (
     <header className="nav">
       <div className="wrap navrow">
-        <a className="brand" href="#top">
+        <a className="brand" href={assetUrl('./')} onClick={(e) => navigateSection(e, 'top', './')}>
           <span className="brand-dot">●</span> Ashique P K
         </a>
         <nav aria-label="Main">
-          <a href="#about">About</a>
-          <a href="#companies">Companies</a>
-          <a href="#products">Products</a>
-          <a href="#moments">Moments</a>
+          <a href={assetUrl('./about/')} onClick={(e) => navigateSection(e, 'about', './about/')}>About</a>
+          <a href={assetUrl('./ventures/')} onClick={(e) => navigateSection(e, 'companies', './ventures/')}>Companies</a>
+          <a href={assetUrl('./products/')} onClick={(e) => navigateSection(e, 'products', './products/')}>Products</a>
+          <a href={assetUrl('./moments/')} onClick={(e) => navigateSection(e, 'moments', './moments/')}>Moments</a>
           <Magnetic className="btn primary small" href={book}>Book a Meeting</Magnetic>
         </nav>
       </div>
@@ -488,7 +488,7 @@ function Hero() {
           </motion.p>
           <motion.div className="ctas" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.9, duration: 0.8, ease }}>
             <Magnetic className="btn primary" href={book}>Book a Meeting</Magnetic>
-            <Magnetic className="btn ghost" href="#contact">Contact Me</Magnetic>
+            <Magnetic className="btn ghost" href={assetUrl('./contact/')} onClick={(e) => navigateSection(e, 'contact', './contact/')}>Contact Me</Magnetic>
           </motion.div>
 
           <div className="hero-stats">
@@ -817,19 +817,19 @@ function MobileTabBar() {
 
   return (
     <nav className="mobile-tab-bar" aria-label="Mobile Navigation">
-      <a href="#top" className={`tab-item ${activeTab === 'top' ? 'active' : ''}`}>
+      <a href={assetUrl('./')} onClick={(e) => navigateSection(e, 'top', './')} className={`tab-item ${activeTab === 'top' ? 'active' : ''}`}>
         <svg className="tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
         <span>Home</span>
       </a>
-      <a href="#about" className={`tab-item ${activeTab === 'about' ? 'active' : ''}`}>
+      <a href={assetUrl('./about/')} onClick={(e) => navigateSection(e, 'about', './about/')} className={`tab-item ${activeTab === 'about' ? 'active' : ''}`}>
         <svg className="tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
         <span>About</span>
       </a>
-      <a href="#companies" className={`tab-item ${activeTab === 'companies' ? 'active' : ''}`}>
+      <a href={assetUrl('./ventures/')} onClick={(e) => navigateSection(e, 'companies', './ventures/')} className={`tab-item ${activeTab === 'companies' ? 'active' : ''}`}>
         <svg className="tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
         <span>Ventures</span>
       </a>
-      <a href="#products" className={`tab-item ${activeTab === 'products' ? 'active' : ''}`}>
+      <a href={assetUrl('./products/')} onClick={(e) => navigateSection(e, 'products', './products/')} className={`tab-item ${activeTab === 'products' ? 'active' : ''}`}>
         <svg className="tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
         <span>Apps</span>
       </a>
@@ -855,6 +855,18 @@ function scrollToSection(sectionId) {
   if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' })
 }
 
+function navigateSection(e, sectionId, routePath) {
+  e.preventDefault()
+  scrollToSection(sectionId)
+  if (typeof window !== 'undefined' && window.history?.replaceState) {
+    try {
+      window.history.replaceState(null, '', assetUrl(routePath))
+    } catch {
+      // Ignore history errors on non-HTTP contexts
+    }
+  }
+}
+
 export default function App() {
   useEffect(() => {
     const seg = window.location.pathname.replace(/\/+$/, '').split('/').filter(Boolean).pop()
@@ -864,11 +876,6 @@ export default function App() {
       return () => clearTimeout(id)
     }
   }, [])
-
-  const onFooterNav = (e, sectionId) => {
-    e.preventDefault()
-    scrollToSection(sectionId)
-  }
 
   return (
     <>
@@ -898,12 +905,12 @@ export default function App() {
       <footer>
         <div className="wrap footer-inner">
           <nav className="footer-nav" aria-label="Footer Navigation">
-            <a href={assetUrl('./')} onClick={(e) => onFooterNav(e, 'top')}>Home</a>
-            <a href={assetUrl('./about/')} onClick={(e) => onFooterNav(e, 'about')}>About</a>
-            <a href={assetUrl('./ventures/')} onClick={(e) => onFooterNav(e, 'companies')}>Companies &amp; Ventures</a>
-            <a href={assetUrl('./products/')} onClick={(e) => onFooterNav(e, 'products')}>Products</a>
-            <a href={assetUrl('./moments/')} onClick={(e) => onFooterNav(e, 'moments')}>Moments</a>
-            <a href={assetUrl('./contact/')} onClick={(e) => onFooterNav(e, 'contact')}>Contact</a>
+            <a href={assetUrl('./')} onClick={(e) => navigateSection(e, 'top', './')}>Home</a>
+            <a href={assetUrl('./about/')} onClick={(e) => navigateSection(e, 'about', './about/')}>About</a>
+            <a href={assetUrl('./ventures/')} onClick={(e) => navigateSection(e, 'companies', './ventures/')}>Companies &amp; Ventures</a>
+            <a href={assetUrl('./products/')} onClick={(e) => navigateSection(e, 'products', './products/')}>Products</a>
+            <a href={assetUrl('./moments/')} onClick={(e) => navigateSection(e, 'moments', './moments/')}>Moments</a>
+            <a href={assetUrl('./contact/')} onClick={(e) => navigateSection(e, 'contact', './contact/')}>Contact</a>
           </nav>
           <p className="footer-copy">© 2026 Ashique P K. Co-Founder &amp; MD, Ozfero Digital Solutions, Dubai, UAE.</p>
         </div>
